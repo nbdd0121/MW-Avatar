@@ -30,7 +30,9 @@ class Thumbnail {
 	}
 
 	public function cleanup() {
-		imagedestroy($this->image);
+		if ( is_resource( $this->image ) ) {
+			imagedestroy($this->image);
+		}
 		$this->image = null;
 	}
 
@@ -49,6 +51,8 @@ class Thumbnail {
 			throw new \Exception('Failed to save image ' . $file);
 		}
 
-		imagedestroy($thumb);
+		if ( is_resource( $thumb ) ) {
+			imagedestroy($thumb);
+		}
 	}
 }
